@@ -1,4 +1,7 @@
 <ion-app>
+  @if (verdictMode) {
+    <ion-router-outlet></ion-router-outlet>
+  } @else {
   @switch (state) {
     @case ('Valid') {
       <ion-router-outlet></ion-router-outlet>
@@ -12,5 +15,6 @@
     @case ('BluetoothNoPermissions') {
       <ion-label class="notsupported">{{ 'bluetoothnoperm' | translate }}</ion-label>
     }
+  }
   }
 </ion-app>

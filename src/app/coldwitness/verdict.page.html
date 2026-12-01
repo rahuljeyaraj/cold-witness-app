@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cold-witness</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="verdict" [ngClass]="look" role="status" aria-live="polite">
+    <div class="headline">{{ headline }}</div>
+    @if (explain) {
+      <p class="explain">{{ explain }}</p>
+    }
+  </section>
+
+  @if (reasons.length) {
+    <ul class="reasons">
+      @for (r of reasons; track $index) {
+        <li>{{ r }}</li>
+      }
+    </ul>
+  }
+
+  @if (keyLine) {
+    <p class="key">{{ keyLine }}</p>
+    <p class="key-note">{{ keyNote }}</p>
+  }
+
+  @if (flags.length) {
+    <ul class="flags">
+      @for (f of flags; track $index) {
+        <li>{{ f }}</li>
+      }
+    </ul>
+  }
+
+  @if (facts.length) {
+    <dl class="facts">
+      @for (f of facts; track f.label) {
+        <div>
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="small">
+      These are the logger’s own counts, signed by it, in its own clock. The full check reads the
+      whole log over Bluetooth and corrects the clock.
+    </p>
+  }
+
+  <ion-button fill="outline" expand="block" (click)="openTerminal()">
+    Open the Bluetooth terminal
+  </ion-button>
+  <p class="small">
+    Cold-witness reader, built on a fork of Würth Elektronik’s Bluetooth LE Terminal app.
+  </p>
+</ion-content>

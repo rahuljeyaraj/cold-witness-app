@@ -1,3 +1,27 @@
+# Cold-witness reader (fork of WE Bluetooth LE Terminal)
+
+This is a fork of Würth Elektronik's WE Bluetooth LE Terminal app, made
+as the phone receiver for Cold-witness, a cold-chain logger on the Würth
+Proteus-IV board (github.com/rahuljeyaraj/cold-witness). It is not an
+official Würth Elektronik app. The app's source remains under Würth
+Elektronik's licence terms (`license_terms_WEBluetoothLETerminalApp.pdf`),
+which are not an open-source licence.
+
+What the fork adds, on the `cold-witness` branch:
+
+- A verdict screen. The logger's NFC tag holds a link to
+  https://rahuljeyaraj.github.io/cold-witness-app/ with a signed statement
+  after `#`. The page checks the signature on the phone and shows the
+  verdict (`src/app/coldwitness/`).
+- The checking code is the Cold-witness verifier, MIT licensed, taken in
+  as the `cold-witness` git submodule; none of it is copied here.
+- `.github/workflows/pages.yml` builds the web app and serves it on
+  GitHub Pages.
+
+The `release` branch follows Würth's original. Würth's own README follows.
+
+---
+
 # WE Bluetooth LE Terminal
 
 This Project contains the cross plattform project for the WE Bluetooth LE Terminal Application using the Capacitor Framework.

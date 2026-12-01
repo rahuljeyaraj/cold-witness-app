@@ -1,7 +1,16 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { isColdWitnessLink } from './coldwitness/cw-link';
 
 const routes: Routes = [
+	// Cold-witness: an NFC link (#cw1.…) opens the verdict screen.
+	{
+		path: '',
+		pathMatch: 'full',
+		canMatch: [isColdWitnessLink],
+		loadComponent: () =>
+			import('./coldwitness/verdict.page').then((m) => m.VerdictPage),
+	},
 	{
 		path: '',
 		loadChildren: () =>

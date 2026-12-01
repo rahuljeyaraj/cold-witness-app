@@ -10,6 +10,7 @@ import { CapacitorException } from '@capacitor/core';
 import { BleClient } from '@capacitor-community/bluetooth-le';
 import { getSavedSPPBLEUUIDOverrides } from './BLEProfiles/SPPBLEUUIDOverrides';
 import { BLE_PROFILES } from './BLEProfiles/SPPBLEProfile.registry';
+import { isColdWitnessLink } from './coldwitness/cw-link';
 
 enum AppState {
 	NotSupported = 'NotSupported',
@@ -26,6 +27,10 @@ enum AppState {
 })
 export class AppComponent {
 	public state: AppState = AppState.Valid;
+	// Cold-witness: opened from an NFC link. Show the verdict screen even
+	// where Bluetooth is missing (an iPhone browser, Firefox), and skip the
+	// terminal's start-up navigation.
+	public verdictMode = isColdWitnessLink();
 
 	constructor(
 		public ble: BleService,
@@ -47,6 +52,9 @@ export class AppComponent {
 				.catch((e) => {});
 		} else {
 			this.translate.use(preflanguage.value);
+		}
+		if (this.verdictMode) {
+			return;
 		}
 
 		for (const profile of BLE_PROFILES) {

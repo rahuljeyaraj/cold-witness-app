@@ -1,0 +1,64 @@
+# Cold-witness addition: build the web app and serve it on GitHub Pages at
+# https://rahuljeyaraj.github.io/cold-witness-app/, the address in the
+# logger's NFC link.
+name: Pages
+
+on:
+  push:
+    branches: [cold-witness]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out, with the Cold-witness verifier submodule
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Verifier tests against the shared vectors
+        working-directory: cold-witness/verifier/ts
+        run: |
+          npm ci
+          npm test
+
+      - name: Build
+        run: |
+          rm -rf electron
+          npx ng build --configuration production --base-href /cold-witness-app/
+          cp www/index.html www/404.html
+
+      - name: Upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: www
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
